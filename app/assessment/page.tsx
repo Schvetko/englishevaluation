@@ -5,6 +5,7 @@ import { upload } from "@vercel/blob/client";
 import {
   ANSWER_LIMIT_SECONDS,
   EVERYDAY_QUESTIONS,
+  FOLLOWUP_ENABLED,
   FOLLOWUP_LIMIT_SECONDS,
   SOFT_WARNING_SECONDS,
   TECH_SCENARIOS,
@@ -428,7 +429,7 @@ export default function AssessmentPage() {
 
   const confirmAnswer = useCallback(() => {
     if (activeSlot === "q1") {
-      goToSlot("followup");
+      goToSlot(FOLLOWUP_ENABLED ? "followup" : "q2");
     } else if (activeSlot === "followup") {
       goToSlot("q2");
     } else {
@@ -574,13 +575,15 @@ export default function AssessmentPage() {
                 <strong>Question 1</strong> is a technical scenario.{" "}
                 <strong>Question 2</strong> is an everyday question.
               </li>
-              <li>
-                Right after question 1, you will get one short{" "}
-                <strong>follow-up question spoken out loud</strong> (not shown
-                as text) based on your own answer — that one has{" "}
-                <strong>no preparation time</strong>, so just listen and
-                answer naturally.
-              </li>
+              {FOLLOWUP_ENABLED && (
+                <li>
+                  Right after question 1, you will get one short{" "}
+                  <strong>follow-up question spoken out loud</strong> (not
+                  shown as text) based on your own answer — that one has{" "}
+                  <strong>no preparation time</strong>, so just listen and
+                  answer naturally.
+                </li>
+              )}
               <li>
                 For questions 1 and 2 you can take a few minutes to prepare
                 before you start speaking. Each of those answers is limited to{" "}
@@ -588,9 +591,14 @@ export default function AssessmentPage() {
               </li>
               <li>
                 Please allow <strong>microphone and camera</strong> access when
-                the browser asks, use a quiet room, turn your{" "}
-                <strong>volume on</strong> for the follow-up question, and
-                speak clearly at a normal pace.
+                the browser asks, use a quiet room
+                {FOLLOWUP_ENABLED && (
+                  <>
+                    , turn your <strong>volume on</strong> for the follow-up
+                    question,
+                  </>
+                )}{" "}
+                and speak clearly at a normal pace.
               </li>
             </ul>
             <div className="actions">
